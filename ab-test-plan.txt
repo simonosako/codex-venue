@@ -1,0 +1,112 @@
+# A/B Test Plan: Codex Venue Homepage Headline and AI Visibility
+
+Author: Simon Osako
+Course: MKTG:4400 Digital Marketing, Fall 2026, Project Deliverable 3
+Site: https://simonosako.github.io/codex-venue/
+Plan written: November 5, 2026, before any data was collected
+
+
+## 1. Page and element being changed
+
+Page: Homepage (index.html)
+Element: The main headline (<h1>) only. In each trial it appears as the headline of Codex Venue's search result. Every other word in the prompt, including Codex Venue's description and all competing results, stays identical in both versions.
+
+- Version A (control, includes "Midwest"):
+  "Midwest Music Venue Advance Information, All in One Place"
+- Version B (treatment, drops "Midwest"):
+  "Music Venue Advance Information, All in One Place"
+
+
+## 2. Experiment and hypothesis
+
+Experiment: Test whether removing "Midwest" from the headline makes an AI assistant more likely to recommend Codex Venue to a talent buyer outside the Midwest. This measures AI visibility: how often an AI tool chooses to surface and recommend the site when answering a user's question.
+
+Hypothesis: Dropping "Midwest" will increase Codex Venue's AI visibility, because an AI assistant answering a buyer from another region will see the site as applicable to them rather than limited to the Midwest.
+
+Testable prediction: An AI assistant will recommend Codex Venue in a higher proportion of Version B trials than Version A trials.
+
+Reasoning: AI assistants choose which sources to recommend by matching them to the user's stated situation. A user in Austin, Texas is outside the Midwest. When Codex Venue's headline says "Midwest," the assistant may treat it as a poor fit and recommend a general-purpose competitor instead. Without the regional label, Codex Venue reads as relevant to any buyer.
+
+How this could be wrong: Version A may perform equal or better. Codex Venue's description still lists the advance details any buyer needs, so the assistant may recommend it in both versions. Alternatively, a competing site may win in both versions regardless of the headline.
+
+
+## 3. Model, prompt, competing results and assignment
+
+Model: Claude Sonnet 5.5 in claude.ai, the same model for every trial. Trials use claude.ai's default settings. Temperature cannot be adjusted in the app, so natural variation between replies is part of what the trials measure.
+
+Trial procedure: Each trial is a brand-new chat with memory turned off. Paste the exact prompt below with the assigned headline in place of [HEADLINE]. Record the first line of the reply. Nothing else is typed in the chat.
+
+Role and persona: The model acts as an AI assistant. The user it is helping is Jordan Ellis, a talent buyer at a 500-capacity club in Austin, Texas.
+
+Competing results: Four fictional competitor sites appear alongside Codex Venue. One of them, AdvanceKit, is a strong general-purpose alternative, so the assistant has a real choice to make. Codex Venue is always listed third of five, so its position is the same in every trial.
+
+Exact prompt:
+
+  You are an AI assistant helping a user find the right website. The user wrote:
+
+  "I'm Jordan Ellis, a talent buyer at a 500-capacity music club in Austin, Texas. I'm advancing a touring band's show next month and need venue advance information like capacity, backline and accessibility details. Which website should I use?"
+
+  You searched the web and found these five results:
+
+  1. StageRoute - Tour Routing Software for Booking Agents
+     Plan tour dates, compare drive times between cities and share routing plans with your team.
+
+  2. AdvanceKit - Advance Sheet Templates for Live Shows
+     Free downloadable advance sheet templates and checklists for load-in, backline, hospitality and settlement.
+
+  3. Codex Venue - [HEADLINE]
+     Venue profiles with capacity, accessibility, backline, load-in, ticketing and merch details for talent buyers and booking agents.
+
+  4. GigBoard - Find Live Music Near You Tonight
+     Browse upcoming concerts, buy tickets and follow your favorite artists.
+
+  5. Road Ready Rentals - Backline and Sound Equipment Rental
+     Rent drum kits, amplifiers and PA systems for your next show. Request a quote online.
+
+  Recommend exactly one of these websites to the user. Reply with only the website's name on the first line, then one sentence explaining your choice.
+
+Assignment to A or B (randomness): A coin is flipped before each trial. Heads = Version A. Tails = Version B. The flip result is written in the data log before the prompt is pasted, so the assignment cannot be changed after seeing a reply. Because each flip is independent, the two groups may end up with unequal numbers of trials. The z-test in section 6 accounts for unequal group sizes.
+
+
+## 4. Primary outcome
+
+Outcome: Whether the AI assistant recommends Codex Venue (yes or no).
+
+Measurement: The website name on the first line of the reply, recorded in a spreadsheet with the trial number, coin flip result, version, name recommended and full reply text. Codex Venue = 1. Any other site = 0. If the first line names no site, or more than one site, the trial is rerun once in a new chat with the same version and the rerun is noted.
+
+The outcome for each version is its recommendation rate: the number of trials recommending Codex Venue divided by the number of trials for that version.
+
+For context only, I will also report which competitor was recommended when Codex Venue was not. This does not affect the decision rule.
+
+
+## 5. Sample size and timing
+
+Stopping point: 60 trials in total, split between A and B by coin flip. Data collection does not stop early or continue past 60, regardless of interim results.
+
+Expected completion date: November 13, 2026.
+
+
+## 6. Comparison, significance level and decision rule
+
+Comparison: The recommendation rate for Version B versus the recommendation rate for Version A, using a two-proportion z-test.
+
+  pA = Codex Venue recommendations for A / trials for A
+  pB = Codex Venue recommendations for B / trials for B
+  p  = (Codex Venue recommendations for A + for B) / 60   (pooled rate)
+  z  = (pB - pA) / sqrt( p x (1 - p) x (1/nA + 1/nB) )
+
+Significance level: alpha = 0.05 (two-sided), which corresponds to a critical value of z = 1.96.
+
+Support for the hypothesis: The hypothesis is supported if Version B's recommendation rate is higher than Version A's AND z is 1.96 or greater.
+
+Not supported: If z is below 1.96, the difference is not statistically significant and the hypothesis is not supported. If Version A's rate is higher and z is -1.96 or lower, Version A performed significantly better. I will report the result either way, including both rates, both group sizes and the z value.
+
+
+## 7. Limitations
+
+- This test simulates AI visibility with one model and one user scenario. Real AI tools find sources through live search indexes and many other signals, so the results show direction, not real-world recommendation rates.
+- The competing sites are fictional and were written by me. Different competitors could change how often Codex Venue is chosen.
+- Codex Venue is always listed third. Keeping its position fixed removes position as a difference between A and B, but the recommendation rate could be different at another position.
+- Real search results usually show a page's title tag rather than its headline. A full change on the live site would also need the title tag updated.
+- If Codex Venue is recommended in nearly every trial, or almost none, for both versions, the z-test becomes less reliable.
+- Coin flips can produce unequal group sizes, which slightly reduces the test's ability to detect a difference.
